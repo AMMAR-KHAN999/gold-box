@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold Box Bannu — IT Solutions & Offline Mobile Apps</title>
+  <meta name="description" content="Gold Box Bannu is an IT and software development studio creating fast, reliable, and 100% offline mobile applications with zero data collection." />
+  <style>
+    :root {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #d97706;
+      --accent-dark: #b45309;
+      --accent-soft: #fef3c7;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-dark);
+    }
+
+    /* Layout Helpers */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      color: var(--text-secondary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: center;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-size: 1.08rem;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.65rem;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* About Box */
+    .about-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-item {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-item span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Privacy Policy */
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .policy-highlight {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 1.15rem 1.4rem;
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      font-weight: 500;
+    }
+
+    .policy-block {
+      margin-bottom: 1.65rem;
+    }
+
+    .policy-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-block h3 {
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .policy-block ul {
+      margin-top: 0.6rem;
+      padding-left: 1.35rem;
+      color: var(--text-secondary);
+    }
+
+    .policy-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    .meta-date {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-details {
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .contact-details a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .policy-card,
+      .about-box,
+      .contact-box {
+        padding: 1.5rem;
+      }
+
+      section {
+        padding: 3.25rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-icon">GB</span>
+        <span>Gold Box Bannu</span>
+      </a>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#privacy-policy">Privacy Policy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container">
+      <span class="badge">IT &amp; Software Development Studio</span>
+      <h1>Smart, Fast &amp; 100% Offline Digital Solutions</h1>
+      <p>
+        Gold Box Bannu builds lightweight, dependable mobile applications and practical IT tools designed to work completely offline—respecting your privacy with zero data collection.
+      </p>
+      <div class="btn-group">
+        <a href="#services" class="btn btn-primary">Explore Services</a>
+        <a href="#privacy-policy" class="btn btn-outline">Read Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">What We Do</span>
+        <h2>Focused IT &amp; App Engineering</h2>
+        <p>We craft clean software tailored for everyday productivity without unnecessary bloat or invasive tracking.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Offline Mobile Apps</h3>
+          <p>Lightweight Android utility and productivity applications engineered to run smoothly without requiring an internet connection.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Custom Software Solutions</h3>
+          <p>Modern software and web tools built for small businesses, local enterprises, and independent workflows.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Privacy-First Architecture</h3>
+          <p>Every product is built from the ground up to keep user data strictly on the user's own device—no cloud tracking, no accounts required.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="about-box">
+        <div>
+          <span class="badge">About Gold Box Bannu</span>
+          <h2>Simple Technology You Can Trust</h2>
+          <p>
+            Based in Bannu, Pakistan, Gold Box Bannu is an independent IT company dedicated to developing practical software and mobile applications. We believe great apps should be fast, easy to use, and completely respectful of user privacy.
+          </p>
+        </div>
+        <div class="stats">
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Offline Apps</span>
+          </div>
+          <div class="stat-item">
+            <strong>Zero</strong>
+            <span>Data Collected</span>
+          </div>
+          <div class="stat-item">
+            <strong>No</strong>
+            <span>Account Required</span>
+          </div>
+          <div class="stat-item">
+            <strong>100%</strong>
+            <span>Local Privacy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy Policy Section -->
+  <section id="privacy-policy">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Legal &amp; Transparency</span>
+        <h2>Privacy Policy</h2>
+        <p>Your privacy is our highest priority. Our policy is simple because we do not collect your data.</p>
+      </div>
+
+      <div class="policy-card">
+        <p class="meta-date"><strong>Effective Date:</strong> December 2026 &nbsp;|&nbsp; <strong>Company:</strong> Gold Box Bannu</p>
+
+        <div class="policy-highlight">
+          Summary: All applications developed and published by Gold Box Bannu are 100% offline. We do not collect, store, track, or share any personal or non-personal user data.
+        </div>
+
+        <div class="policy-block">
+          <h3>1. Fully Offline Applications</h3>
+          <p>
+            Every mobile application published by Gold Box Bannu is designed to function completely offline. Our apps do not require an internet connection to operate and do not communicate with any external servers.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h3>2. Zero Data Collection</h3>
+          <p>
+            We do not collect, transmit, store, or process any type of user information. Specifically, our apps do <strong>not</strong> collect:
+          </p>
+          <ul>
+            <li>Personal information (such as name, email address, phone number, or home address).</li>
+            <li>Device identifiers, IP addresses, or location data.</li>
+            <li>Usage analytics, behavioral tracking, or crash reports.</li>
+            <li>Contacts, photos, media, or any files from your device.</li>
+          </ul>
+        </div>
+
+        <div class="policy-block">
+          <h3>3. Local Storage Only</h3>
+          <p>
+            If an application allows you to save settings, notes, or records, that information is stored exclusively on your own device's local storage. Gold Box Bannu has no access to it, and uninstalling the app removes that local data.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h3>4. No Third-Party Tracking</h3>
+          <p>
+            Our offline applications do not integrate third-party analytics SDKs, data brokers, or tracking tools that gather user data.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h3>5. Children's Privacy</h3>
+          <p>
+            Because our applications operate completely offline and collect zero data from any user, they do not knowingly or unknowingly collect personal information from children under the age of 13 (or the applicable age in your jurisdiction).
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h3>6. Changes to This Privacy Policy</h3>
+          <p>
+            We may update this Privacy Policy from time to time if our services change. Any updates will be posted directly on this page with a revised effective date.
+          </p>
+        </div>
+
+        <div class="policy-block">
+          <h3>7. Contact Us</h3>
+          <p>
+            If you have any questions or concerns regarding this Privacy Policy or any application developed by Gold Box Bannu, please contact us using the details below.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="badge">Get in Touch</span>
+        <h2>Contact Gold Box Bannu</h2>
+        <p>Have a question about our IT services or offline applications? Reach out to us directly.</p>
+        <div class="contact-details">
+          <span>Email: <a href="mailto:contact@goldboxbannu.com">contact@goldboxbannu.com</a></span>
+          <span>Location: Bannu, Khyber Pakhtunkhwa, Pakistan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Gold Box Bannu. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
